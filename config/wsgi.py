@@ -1,6 +1,9 @@
 """
 WSGI config for config project.
 
+You don't need this file for `manage.py runserver`. A production web server
+such as Gunicorn imports `application` from here to run the site.
+
 It exposes the WSGI callable as a module-level variable named ``application``.
 
 For more information on this file, see

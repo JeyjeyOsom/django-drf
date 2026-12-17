@@ -1,5 +1,9 @@
+# The Python packages this project needs. Install them with: pip install -r requirements.txt
 Django>=5.2,<6.2
+# Django REST Framework, for building the JSON API.
 djangorestframework>=3.16
+# The driver Django uses to talk to Postgres.
 psycopg[binary]>=3.2
+# The test runner, plus its Django plugin.
 pytest>=8
 pytest-django>=4.9
