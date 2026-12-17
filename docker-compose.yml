@@ -1,0 +1,10 @@
+# Local Postgres for running the row-lock test. Not for production.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: referrals
+      POSTGRES_USER: referrals
+      POSTGRES_PASSWORD: referrals
+    ports:
+      - "5432:5432"
