@@ -1,5 +1,7 @@
+# GitHub Actions runs this automatically and shows a green tick or red cross on each push and pull request.
 name: tests
 
+# When to run: on every push, and on every pull request.
 on:
   push:
   pull_request:
@@ -7,6 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # Start a Postgres database next to the job, so the row-lock test runs too.
     services:
       postgres:
         image: postgres:16
@@ -15,8 +18,10 @@ jobs:
           POSTGRES_USER: referrals
           POSTGRES_PASSWORD: referrals
         ports: ["5432:5432"]
+        # Wait until Postgres is ready before starting the steps.
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    # These tell config/settings.py to use the Postgres database above instead of SQLite.
     env:
       POSTGRES_DB: referrals
       POSTGRES_USER: referrals
@@ -28,5 +33,6 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
+      # Fails if a model changed without a matching migration file.
       - run: python manage.py makemigrations --check --dry-run
       - run: pytest -v

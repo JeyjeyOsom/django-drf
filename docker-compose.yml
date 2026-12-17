@@ -1,10 +1,14 @@
 # Local Postgres for running the row-lock test. Not for production.
+# Start it with `docker compose up -d` and stop it with `docker compose down`.
 services:
   db:
+    # The official Postgres 16 image from Docker Hub.
     image: postgres:16
+    # The database, user and password to create on first start. They match the values in the README.
     environment:
       POSTGRES_DB: referrals
       POSTGRES_USER: referrals
       POSTGRES_PASSWORD: referrals
+    # Make Postgres reachable from your machine at localhost:5432.
     ports:
       - "5432:5432"
